@@ -1,0 +1,100 @@
+
+PROJECT TITLE: MOMENTS – A Digital Memory Book
+
+PROJECT DESCRIPTION:
+A cinematic and magical digital scrapbook website created using HTML, CSS and JavaScript. It allows users to explore memories, create written stories, save letters and store dreams.
+
+----------------------------------------
+PROMPT 1 – MEMORY GALLERY
+----------------------------------------
+
+Create a complete, responsive digital memory gallery called "MOMENTS – A Digital Memory Book".
+
+Use a cinematic and magical design with a deep black background, rich purple gradients, bright magenta highlights and soft lavender text.
+
+Include:
+- Magical book opening animation.
+- Memory chapters: Childhood, Friendship, Dreams and Special Moments.
+- Memory cards with illustrations and quotes.
+- Search and category filters.
+- Favourite memories.
+- Memory detail pop-ups.
+- Letters to the Future with save, view and delete options.
+- Surprise Me random memory feature.
+- Save favourites and written letters using localStorage.
+
+Do not include photo uploads or external APIs. Put all HTML, CSS and JavaScript in one HTML file.
+
+----------------------------------------
+PROMPT 2 – MEMORY TIMELINE
+----------------------------------------
+
+Create a complete, responsive Memory Timeline webpage for the MOMENTS project.
+
+Use a cinematic black, purple, magenta and lavender theme.
+
+Include:
+- Vertical memory timeline.
+- Add new memories.
+- Edit and delete memories.
+- Search memories.
+- Category filters.
+- Sort by newest and oldest date.
+- Memory count.
+- Save memories using localStorage.
+- Sample memories.
+
+Do not include photo uploads or external APIs. Put everything in one HTML file.
+
+----------------------------------------
+PROMPT 3 – MEMORY VAULT
+----------------------------------------
+
+Create a complete, responsive Memory Vault webpage titled "A Vault of Dreams".
+
+Use a magical black, purple, magenta and lavender theme.
+
+Include:
+- Add dreams and wishes.
+- Edit and delete wishes.
+- Target dates.
+- Mark dreams as achieved.
+- Separate Active Dreams and Achieved Dreams.
+- Search option.
+- Dream count.
+- Save data using localStorage.
+- Sample dreams.
+
+Do not include photo uploads or external APIs. Put everything in one HTML file.
+
+----------------------------------------
+ADDITIONAL PROMPTS – NAVIGATION
+----------------------------------------
+
+Add navigation links to connect all three HTML pages.
+
+Memory Gallery navigation:
+Home, Chapters, Gallery, Letters, Timeline and Dreams & Wishes.
+
+Memory Timeline navigation:
+Home, Chapters, Gallery, Letters, Timeline and Dreams & Wishes.
+
+Memory Vault navigation:
+Home, Chapters, Gallery, Letters, Timeline and Dream Vault.
+
+Keep the existing design and functionality while adding navigation links.
+
+----------------------------------------
+TECHNOLOGIES USED
+----------------------------------------
+
+HTML
+CSS
+JavaScript
+localStorage
+
+PROJECT FILES
+1. memory-gallery.html
+2. memory-timeline.html
+3. memory-vault.html
+4. prompts.txt

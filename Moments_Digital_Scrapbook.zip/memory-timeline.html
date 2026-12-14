@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOMENTS | Memory Timeline</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+    --purple: #a855f7;
+    --magenta: #ec4899;
+    --lavender: #e9d5ff;
+    --text: #f3e8ff;
+    --muted: #c4b5fd;
+    --glass: rgba(255,255,255,0.07);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background:
+        radial-gradient(circle at 20% 10%, #32104f 0%, transparent 35%),
+        radial-gradient(circle at 90% 60%, #310b39 0%, transparent 35%),
+        #08050e;
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* FIRST PAGE MATCHING TOP NAVIGATION */
+
+.site-nav {
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(190, 125, 255, 0.25);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(35, 16, 57, 0.75);
+}
+
+.site-nav .brand {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    letter-spacing: 5px;
+    color: #cdb8ff;
+    white-space: nowrap;
+}
+
+.site-nav .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.site-nav .nav-right a {
+    font-family: Georgia, serif;
+    color: #b9a8d5;
+    text-decoration: none;
+    font-size: 13px;
+    transition: color .3s ease, text-shadow .3s ease;
+}
+
+.site-nav .nav-right a:hover {
+    color: #ff28b8;
+    text-shadow: 0 0 12px rgba(255,40,184,.55);
+}
+
+/* Magical background */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #d8b4fe;
+    animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .2; transform: scale(.7); }
+    to { opacity: 1; transform: scale(1.5); }
+}
+
+.particle {
+    position: fixed;
+    width: 5px;
+    height: 5px;
+    background: var(--magenta);
+    border-radius: 50%;
+    opacity: .5;
+    pointer-events: none;
+    animation: float 9s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh) scale(.5); opacity: 0; }
+    20% { opacity: .7; }
+    100% { transform: translateY(-10vh) scale(1.4); opacity: 0; }
+}
+
+/* Header */
+
+header {
+    text-align: center;
+    padding: 65px 20px 35px;
+}
+
+.small-title {
+    color: var(--magenta);
+    letter-spacing: 5px;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+header h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(30px, 5vw, 55px);
+    background: linear-gradient(90deg, #e9d5ff, #d946ef, #f9a8d4);
+    -webkit-background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 30px rgba(217,70,239,.2);
+}
+
+header p {
+    color: var(--muted);
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* Main container */
+
+.container {
+    width: min(1050px, 92%);
+    margin: auto;
+}
+
+/* Memory count */
+
+.count-box {
+    text-align: center;
+    margin: 15px 0 35px;
+}
+
+.count-box span {
+    color: #f0abfc;
+    font-size: 25px;
+    font-weight: 600;
+}
+
+.count-box p {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* Controls */
+
+.controls {
+    background: var(--glass);
+    border: 1px solid rgba(216,180,254,.2);
+    backdrop-filter: blur(15px);
+    border-radius: 18px;
+    padding: 22px;
+    margin-bottom: 35px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border-radius: 10px;
+    border: 1px solid rgba(216,180,254,.25);
+    background: rgba(10,5,20,.8);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--magenta);
+    box-shadow: 0 0 12px rgba(236,72,153,.2);
+}
+
+input::placeholder, textarea::placeholder {
+    color: #a78bba;
+}
+
+select option {
+    background: #160b25;
+    color: white;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.search {
+    grid-column: 1 / -1;
+}
+
+/* Buttons */
+
+button {
+    border: none;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: .3s;
+}
+
+.add-btn {
+    background: linear-gradient(100deg, #9333ea, #db2777);
+    color: white;
+    padding: 13px 22px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.add-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px rgba(217,70,239,.5);
+}
+
+/* Timeline */
+
+.timeline-heading {
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    color: #e9d5ff;
+    font-size: 25px;
+    margin: 45px 0;
+}
+
+.timeline {
+    position: relative;
+    max-width: 850px;
+    margin: auto;
+    padding-bottom: 50px;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(transparent, #a855f7, #ec4899, #a855f7, transparent);
+    box-shadow: 0 0 15px #c026d3;
+}
+
+.memory-item {
+    width: 50%;
+    padding: 15px 35px;
+    position: relative;
+    animation: appear .7s ease both;
+}
+
+.memory-item:nth-child(odd) {
+    left: 0;
+    text-align: right;
+}
+
+.memory-item:nth-child(even) {
+    left: 50%;
+    text-align: left;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.memory-item::after {
+    content: "✦";
+    position: absolute;
+    top: 28px;
+    width: 35px;
+    height: 35px;
+    line-height: 35px;
+    text-align: center;
+    border-radius: 50%;
+    background: #180b28;
+    border: 2px solid var(--magenta);
+    color: #f0abfc;
+    box-shadow: 0 0 15px #c026d3;
+    z-index: 2;
+}
+
+.memory-item:nth-child(odd)::after {
+    right: -18px;
+}
+
+.memory-item:nth-child(even)::after {
+    left: -18px;
+}
+
+/* Memory cards */
+
+.memory-card {
+    background: linear-gradient(145deg, rgba(168,85,247,.14), rgba(236,72,153,.08));
+    border: 1px solid rgba(216,180,254,.25);
+    backdrop-filter: blur(15px);
+    border-radius: 18px;
+    padding: 22px;
+    text-align: left;
+    box-shadow: 0 8px 30px rgba(0,0,0,.25);
+    transition: .3s;
+}
+
+.memory-card:hover {
+    transform: translateY(-6px);
+    border-color: #d946ef;
+    box-shadow: 0 0 25px rgba(192,38,211,.2);
+}
+
+.memory-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.memory-date {
+    color: #f0abfc;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.memory-card h3 {
+    color: #f5d0fe;
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.memory-card p {
+    color: #d8c5e8;
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.category-tag {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: rgba(217,70,239,.15);
+    color: #f0abfc;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.card-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.memory-item:nth-child(odd) .card-actions {
+    justify-content: flex-end;
+}
+
+.action-btn {
+    padding: 7px 13px;
+    border-radius: 7px;
+    color: white;
+    font-size: 11px;
+    background: rgba(255,255,255,.1);
+}
+
+.edit-btn:hover {
+    background: #7e22ce;
+}
+
+.delete-btn:hover {
+    background: #be185d;
+}
+
+/* Add memory form */
+
+.form-section {
+    background: var(--glass);
+    border: 1px solid rgba(216,180,254,.2);
+    border-radius: 20px;
+    padding: 28px;
+    margin: 20px 0 70px;
+    backdrop-filter: blur(15px);
+}
+
+.form-section h2 {
+    font-family: 'Cinzel', serif;
+    color: #f0abfc;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.form-grid textarea,
+.form-grid button {
+    grid-column: 1 / -1;
+}
+
+.form-note {
+    color: #bba6d2;
+    font-size: 11px;
+    text-align: center;
+    margin-top: 12px;
+}
+
+.empty-message {
+    text-align: center;
+    color: var(--muted);
+    padding: 50px 15px;
+    font-size: 14px;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #a78bba;
+    font-size: 12px;
+    border-top: 1px solid rgba(216,180,254,.1);
+}
+
+footer span {
+    color: var(--magenta);
+}
+
+/* Responsive */
+
+@media(max-width: 950px) {
+    .site-nav {
+        padding: 18px 5%;
+    }
+
+    .site-nav .nav-right {
+        gap: 15px;
+    }
+}
+
+@media(max-width: 650px) {
+    .site-nav {
+        padding: 15px 5%;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .site-nav .brand {
+        font-size: 17px;
+        letter-spacing: 3px;
+    }
+
+    .site-nav .nav-right {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px 18px;
+    }
+
+    .site-nav .nav-right a {
+        font-size: 12px;
+    }
+
+    header {
+        padding-top: 45px;
+    }
+
+    .controls {
+        grid-template-columns: 1fr;
+    }
+
+    .search {
+        grid-column: auto;
+    }
+
+    .timeline::before {
+        left: 15px;
+    }
+
+    .memory-item,
+    .memory-item:nth-child(odd),
+    .memory-item:nth-child(even) {
+        width: 100%;
+        left: 0;
+        padding: 15px 0 15px 45px;
+        text-align: left;
+    }
+
+    .memory-item:nth-child(odd)::after,
+    .memory-item:nth-child(even)::after {
+        left: -2px;
+        right: auto;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid textarea,
+    .form-grid button {
+        grid-column: auto;
+    }
+
+    .form-section {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+<!-- TOP NAVIGATION -->
+
+<nav class="site-nav">
+    <div class="brand">MOMENTS ✧</div>
+
+    <div class="nav-right">
+        <a href="memory-gallery.html#home">Home</a>
+        <a href="memory-gallery.html#chapters">Chapters</a>
+        <a href="memory-gallery.html#memories">Gallery</a>
+        <a href="memory-gallery.html#letters">Letters</a>
+        <a href="memory-timeline.html">Timeline</a>
+        <a href="memory-vault.html">Dreams & Wishes</a>
+    </div>
+</nav>
+
+
+<div class="stars" id="stars"></div>
+
+<header>
+    <div class="small-title">✦ MOMENTS · CHAPTER TWO ✦</div>
+    <h1>Our Journey Through Time</h1>
+    <p>Every moment becomes a memory. Every memory tells our story.</p>
+</header>
+
+<main class="container">
+
+    <div class="count-box">
+        <span id="memoryCount">0</span>
+        <p>MEMORIES PRESERVED</p>
+    </div>
+
+    <!-- Search, filter and sort -->
+
+    <section class="controls">
+
+        <input
+            type="text"
+            id="searchInput"
+            class="search"
+            placeholder="🔍 Search memories by title or description..."
+        >
+
+        <select id="categoryFilter">
+            <option value="All">All Categories</option>
+            <option value="Childhood">Childhood</option>
+            <option value="Friendship">Friendship</option>
+            <option value="Dreams">Dreams</option>
+            <option value="Special Moments">Special Moments</option>
+        </select>
+
+        <select id="sortOrder">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+        </select>
+
+    </section>
+
+    <h2 class="timeline-heading">✧ The Chapters of Our Life ✧</h2>
+
+    <!-- Timeline memories -->
+
+    <section class="timeline" id="timeline"></section>
+
+    <!-- Add / Edit memory form -->
+
+    <section class="form-section" id="memoryFormSection">
+
+        <h2 id="formHeading">✦ Add a New Memory ✦</h2>
+
+        <form id="memoryForm" class="form-grid">
+
+            <input
+                type="text"
+                id="memoryTitle"
+                placeholder="Memory title"
+                maxlength="80"
+                required
+            >
+
+            <input
+                type="date"
+                id="memoryDate"
+                required
+            >
+
+            <select id="memoryCategory" required>
+                <option value="">Choose Category</option>
+                <option value="Childhood">Childhood</option>
+                <option value="Friendship">Friendship</option>
+                <option value="Dreams">Dreams</option>
+                <option value="Special Moments">Special Moments</option>
+            </select>
+
+            <textarea
+                id="memoryDescription"
+                placeholder="Write your beautiful memory here..."
+                maxlength="1500"
+                required
+            ></textarea>
+
+            <button type="submit" class="add-btn" id="submitBtn">
+                ✨ Save Memory
+            </button>
+
+            <button
+                type="button"
+                class="action-btn"
+                id="cancelEdit"
+                style="display:none;"
+                onclick="cancelEditing()"
+            >
+                Cancel Edit
+            </button>
+
+        </form>
+
+        <p class="form-note">
+            Your memories are saved privately in this browser.
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>Made with <span>♥</span> for MOMENTS – A Digital Memory Book</p>
+    <p>✦ Every Memory Has a Story ✦</p>
+</footer>
+
+<script>
+
+// =====================================
+// MAGICAL BACKGROUND
+// =====================================
+
+const starsContainer = document.getElementById("stars");
+
+for (let i = 0; i < 75; i++) {
+
+    const star = document.createElement("div");
+    star.className = "star";
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 4 + "s";
+
+    starsContainer.appendChild(star);
+}
+
+for (let i = 0; i < 12; i++) {
+
+    const particle = document.createElement("div");
+    particle.className = "particle";
+
+    particle.style.left = Math.random() * 100 + "%";
+    particle.style.animationDelay = Math.random() * 9 + "s";
+    particle.style.animationDuration = (7 + Math.random() * 8) + "s";
+
+    document.body.appendChild(particle);
+}
+
+
+// =====================================
+// SAMPLE MEMORIES
+// =====================================
+
+const sampleMemories = [
+
+    {
+        id: 1,
+        title: "The Little World of Childhood",
+        date: "2012-06-10",
+        category: "Childhood",
+        description: "A world filled with little adventures, innocent laughter and endless imagination. Those simple days became some of life's most beautiful memories."
+    },
+
+    {
+        id: 2,
+        title: "Friendship Under the Stars",
+        date: "2018-08-15",
+        category: "Friendship",
+        description: "Some people enter our lives and make ordinary days unforgettable. Beautiful conversations, silly jokes and memories that stay forever."
+    },
+
+    {
+        id: 3,
+        title: "A Dream Waiting to Shine",
+        date: "2023-01-01",
+        category: "Dreams",
+        description: "Every big journey begins with a small dream. This is the beginning of a story filled with courage, hope and endless possibilities."
+    },
+
+    {
+        id: 4,
+        title: "A Day to Remember",
+        date: "2024-11-04",
+        category: "Special Moments",
+        description: "Some moments are too precious to describe. They become a part of our hearts and remind us how beautiful life can be."
+    }
+
+];
+
+
+// =====================================
+// LOCAL STORAGE
+// =====================================
+
+const STORAGE_KEY = "momentsTimelineMemories";
+
+let memories = [];
+
+try {
+
+    const savedMemories = localStorage.getItem(STORAGE_KEY);
+
+    if (savedMemories !== null) {
+        memories = JSON.parse(savedMemories);
+
+        if (!Array.isArray(memories)) {
+            memories = [...sampleMemories];
+        }
+
+    } else {
+        memories = [...sampleMemories];
+    }
+
+} catch (error) {
+
+    memories = [...sampleMemories];
+    alert("Saved memories could not be loaded. Sample memories are displayed.");
+
+}
+
+function saveMemories() {
+
+    try {
+
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(memories));
+
+    } catch (error) {
+
+        alert("Unable to save your memory. Your browser storage may be full.");
+
+    }
+
+}
+
+
+// =====================================
+// ELEMENTS
+// =====================================
+
+const timeline = document.getElementById("timeline");
+
+const memoryCount = document.getElementById("memoryCount");
+
+const searchInput = document.getElementById("searchInput");
+
+const categoryFilter = document.getElementById("categoryFilter");
+
+const sortOrder = document.getElementById("sortOrder");
+
+const memoryForm = document.getElementById("memoryForm");
+
+const titleInput = document.getElementById("memoryTitle");
+
+const dateInput = document.getElementById("memoryDate");
+
+const categoryInput = document.getElementById("memoryCategory");
+
+const descriptionInput = document.getElementById("memoryDescription");
+
+const formHeading = document.getElementById("formHeading");
+
+const submitBtn = document.getElementById("submitBtn");
+
+const cancelEditBtn = document.getElementById("cancelEdit");
+
+let editingId = null;
+
+
+// =====================================
+// CATEGORY ICONS
+// =====================================
+
+function getCategoryIcon(category) {
+
+    const icons = {
+        "Childhood": "🧸",
+        "Friendship": "🌷",
+        "Dreams": "🌙",
+        "Special Moments": "💜"
+    };
+
+    return icons[category] || "✨";
+
+}
+
+
+// =====================================
+// FORMAT DATE
+// =====================================
+
+function formatDate(date) {
+
+    const dateObject = new Date(date + "T00:00:00");
+
+    return dateObject.toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    });
+
+}
+
+
+// =====================================
+// DISPLAY MEMORIES
+// =====================================
+
+function displayMemories() {
+
+    timeline.innerHTML = "";
+
+    memoryCount.textContent = memories.length;
+
+    const searchText = searchInput.value.toLowerCase().trim();
+
+    const selectedCategory = categoryFilter.value;
+
+    let filteredMemories = memories.filter(memory => {
+
+        const matchesSearch =
+            memory.title.toLowerCase().includes(searchText) ||
+            memory.description.toLowerCase().includes(searchText);
+
+        const matchesCategory =
+            selectedCategory === "All" ||
+            memory.category === selectedCategory;
+
+        return matchesSearch && matchesCategory;
+
+    });
+
+
+    // Sorting
+
+    filteredMemories.sort((a, b) => {
+
+        if (sortOrder.value === "newest") {
+            return new Date(b.date) - new Date(a.date);
+        }
+
+        return new Date(a.date) - new Date(b.date);
+
+    });
+
+
+    // Empty message
+
+    if (filteredMemories.length === 0) {
+
+        timeline.innerHTML = `
+            <div class="empty-message">
+                <div style="font-size:40px;">🌙</div>
+                <h3>No memories found</h3>
+                <p>Try another search or create a new memory.</p>
+            </div>
+        `;
+
+        return;
+
+    }
+
+
+    // Create timeline cards
+
+    filteredMemories.forEach(memory => {
+
+        const item = document.createElement("div");
+        item.className = "memory-item";
+
+        const card = document.createElement("div");
+        card.className = "memory-card";
+
+        const icon = document.createElement("div");
+        icon.className = "memory-icon";
+        icon.textContent = getCategoryIcon(memory.category);
+
+        const date = document.createElement("div");
+        date.className = "memory-date";
+        date.textContent = "✦ " + formatDate(memory.date);
+
+        const title = document.createElement("h3");
+        title.textContent = memory.title;
+
+        const description = document.createElement("p");
+        description.textContent = memory.description;
+
+        const category = document.createElement("span");
+        category.className = "category-tag";
+        category.textContent = memory.category.toUpperCase();
+
+        const actions = document.createElement("div");
+        actions.className = "card-actions";
+
+        const editButton = document.createElement("button");
+        editButton.className = "action-btn edit-btn";
+        editButton.textContent = "✎ Edit";
+
+        editButton.addEventListener("click", () => {
+            editMemory(memory.id);
+        });
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "action-btn delete-btn";
+        deleteButton.textContent = "✕ Delete";
+
+        deleteButton.addEventListener("click", () => {
+            deleteMemory(memory.id);
+        });
+
+        actions.appendChild(editButton);
+        actions.appendChild(deleteButton);
+
+        card.appendChild(icon);
+        card.appendChild(date);
+        card.appendChild(title);
+        card.appendChild(description);
+        card.appendChild(category);
+        card.appendChild(actions);
+
+        item.appendChild(card);
+
+        timeline.appendChild(item);
+
+    });
+
+}
+
+
+// =====================================
+// ADD NEW MEMORY
+// =====================================
+
+memoryForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const title = titleInput.value.trim();
+
+    const date = dateInput.value;
+
+    const category = categoryInput.value;
+
+    const description = descriptionInput.value.trim();
+
+    if (!title || !date || !category || !description) {
+
+        alert("Please fill in all the fields.");
+        return;
+
+    }
+
+    const enteredDate = new Date(date + "T00:00:00");
+
+    if (Number.isNaN(enteredDate.getTime())) {
+
+        alert("Please enter a valid date.");
+        return;
+
+    }
+
+    if (editingId !== null) {
+
+        const memoryIndex = memories.findIndex(
+            memory => memory.id === editingId
+        );
+
+        if (memoryIndex !== -1) {
+
+            memories[memoryIndex] = {
+                ...memories[memoryIndex],
+                title,
+                date,
+                category,
+                description
+            };
+
+        }
+
+        editingId = null;
+
+    } else {
+
+        const newMemory = {
+
+            id: Date.now() + Math.random(),
+
+            title: title,
+
+            date: date,
+
+            category: category,
+
+            description: description
+
+        };
+
+        memories.push(newMemory);
+
+    }
+
+    saveMemories();
+
+    memoryForm.reset();
+
+    resetForm();
+
+    displayMemories();
+
+});
+
+
+// =====================================
+// EDIT MEMORY
+// =====================================
+
+function editMemory(id) {
+
+    const memory = memories.find(item => item.id === id);
+
+    if (!memory) return;
+
+    editingId = id;
+
+    titleInput.value = memory.title;
+
+    dateInput.value = memory.date;
+
+    categoryInput.value = memory.category;
+
+    descriptionInput.value = memory.description;
+
+    formHeading.textContent = "✧ Edit Your Memory ✧";
+
+    submitBtn.textContent = "💜 Update Memory";
+
+    cancelEditBtn.style.display = "block";
+
+    document.getElementById("memoryFormSection").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
+
+
+// =====================================
+// CANCEL EDITING
+// =====================================
+
+function cancelEditing() {
+
+    editingId = null;
+
+    memoryForm.reset();
+
+    resetForm();
+
+}
+
+
+function resetForm() {
+
+    formHeading.textContent = "✦ Add a New Memory ✦";
+
+    submitBtn.textContent = "✨ Save Memory";
+
+    cancelEditBtn.style.display = "none";
+
+}
+
+
+// =====================================
+// DELETE MEMORY
+// =====================================
+
+function deleteMemory(id) {
+
+    const confirmDelete = confirm(
+        "Are you sure you want to delete this memory?"
+    );
+
+    if (!confirmDelete) return;
+
+    memories = memories.filter(memory => memory.id !== id);
+
+    saveMemories();
+
+    if (editingId === id) {
+        cancelEditing();
+    }
+
+    displayMemories();
+
+}
+
+
+// =====================================
+// SEARCH
+// =====================================
+
+searchInput.addEventListener("input", displayMemories);
+
+
+// =====================================
+// CATEGORY FILTER
+// =====================================
+
+categoryFilter.addEventListener("change", displayMemories);
+
+
+// =====================================
+// SORT MEMORIES
+// =====================================
+
+sortOrder.addEventListener("change", displayMemories);
+
+
+// =====================================
+// INITIAL DISPLAY
+// =====================================
+
+displayMemories();
+
+</script>
+
+</body>
+</html>

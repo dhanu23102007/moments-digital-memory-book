@@ -1,0 +1,2969 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MOMENTS | Every Memory Has a Story</title>
+
+<style>
+
+/* ==================================
+   1. BASIC SETTINGS AND COLOURS
+================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #080510;
+    --surface: rgba(35, 16, 57, 0.75);
+    --surface2: #1b0b32;
+    --purple: #8b2be2;
+    --magenta: #ff28b8;
+    --lavender: #cdb8ff;
+    --white: #ffffff;
+    --muted: #b9a8d5;
+    --border: rgba(190, 125, 255, 0.25);
+}
+
+body.light {
+    --bg: #f4eaff;
+    --surface: rgba(255,255,255,0.85);
+    --surface2: #e9d9ff;
+    --purple: #7835bb;
+    --magenta: #d927a1;
+    --lavender: #7951a6;
+    --white: #28143d;
+    --muted: #765a91;
+    --border: rgba(120,53,187,0.2);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+    transition: 0.4s;
+}
+
+button {
+    font-family: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--magenta);
+    outline-offset: 3px;
+}
+
+/* ==================================
+   2. MAGICAL BACKGROUND
+================================== */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+
+    background:
+        radial-gradient(circle at 20% 20%,
+        rgba(111,30,170,0.28), transparent 35%),
+
+        radial-gradient(circle at 80% 70%,
+        rgba(255,40,184,0.13), transparent 35%),
+
+        linear-gradient(135deg,#080510,#160925,#080510);
+}
+
+body.light .background {
+    background:
+        radial-gradient(circle at 20% 20%,
+        rgba(160,100,220,0.2), transparent 35%),
+        linear-gradient(135deg,#f8efff,#e8d7ff);
+}
+
+#particles {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #ff9bed;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #ff28b8;
+    animation: float 8s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%,100% {
+        transform: translateY(0);
+        opacity: 0.2;
+    }
+
+    50% {
+        transform: translateY(-70px);
+        opacity: 1;
+    }
+}
+
+/* ==================================
+   3. MAGICAL BOOK WELCOME SCREEN
+================================== */
+
+#bookScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background:
+        radial-gradient(circle at center,
+        #291044 0%,
+        #12071f 45%,
+        #05030a 100%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 25px;
+    transition: opacity 1s, visibility 1s;
+}
+
+#bookScreen.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.book-heading {
+    font-size: clamp(35px,7vw,70px);
+    letter-spacing: 12px;
+
+    background: linear-gradient(
+        90deg,#fff,#cdb8ff,#ff28b8
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+
+    margin-bottom: 12px;
+}
+
+.book-tagline {
+    color: #cdb8ff;
+    letter-spacing: 3px;
+    font-size: 15px;
+    margin-bottom: 35px;
+}
+
+.book-container {
+    width: 230px;
+    height: 165px;
+    perspective: 1000px;
+    position: relative;
+    margin-bottom: 45px;
+    filter: drop-shadow(0 0 25px #a02aff);
+}
+
+.magic-book {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    animation: bookFloat 3s infinite ease-in-out;
+}
+
+@keyframes bookFloat {
+    0%,100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+
+    50% {
+        transform: translateY(-15px) rotate(3deg);
+    }
+}
+
+.book-cover {
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    top: 0;
+    background: linear-gradient(135deg,#5b1a9b,#190629);
+    border: 2px solid #c77aff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ff9bed;
+    font-size: 45px;
+    box-shadow: 0 0 20px rgba(255,40,184,0.3);
+}
+
+.book-left {
+    left: 0;
+    border-radius: 12px 0 0 12px;
+}
+
+.book-right {
+    right: 0;
+    border-radius: 0 12px 12px 0;
+    transform-origin: left center;
+    transform: rotateY(-12deg);
+    transition: transform 1.5s ease;
+}
+
+.book-container.opening .book-right {
+    transform: rotateY(-145deg);
+}
+
+.book-container.opening .magic-book {
+    animation: none;
+}
+
+.book-glow {
+    position: absolute;
+    inset: -20px;
+    border-radius: 50%;
+    background: rgba(170,50,255,0.15);
+    filter: blur(30px);
+    z-index: -1;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+}
+
+.open-btn {
+    padding: 15px 35px;
+    border: none;
+    border-radius: 30px;
+    color: white;
+    font-size: 14px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    background: linear-gradient(90deg,#8b2be2,#ff28b8);
+    box-shadow: 0 0 25px rgba(255,40,184,0.5);
+    transition: 0.3s;
+}
+
+.open-btn:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 40px #ff28b8;
+}
+
+.open-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.welcome-note {
+    color: #b9a8d5;
+    font-size: 12px;
+    margin-top: 22px;
+    letter-spacing: 2px;
+}
+
+.book-screen-stars {
+    position: absolute;
+    color: #ff9bed;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.2; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1.2); }
+}
+
+.book-screen-stars:nth-child(1) {
+    top: 15%;
+    left: 15%;
+}
+
+.book-screen-stars:nth-child(2) {
+    top: 30%;
+    right: 12%;
+}
+
+.book-screen-stars:nth-child(3) {
+    bottom: 18%;
+    left: 22%;
+}
+
+.book-screen-stars:nth-child(4) {
+    bottom: 25%;
+    right: 20%;
+}
+
+/* ==================================
+   4. MAIN WEBSITE
+================================== */
+
+#mainWebsite {
+    display: none;
+    opacity: 0;
+    transition: opacity 1s;
+}
+
+#mainWebsite.visible {
+    display: block;
+}
+
+#mainWebsite.reveal {
+    opacity: 1;
+}
+
+/* ==================================
+   5. NAVIGATION
+================================== */
+
+nav {
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(15px);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--surface);
+}
+
+.brand {
+    font-size: 22px;
+    letter-spacing: 5px;
+    color: var(--lavender);
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.nav-right a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.nav-right a:hover {
+    color: var(--magenta);
+}
+
+.theme-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--white);
+    padding: 10px 15px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+/* ==================================
+   6. HERO SECTION
+================================== */
+
+.hero {
+    min-height: 440px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 70px 20px;
+}
+
+.hero-small {
+    color: var(--magenta);
+    font-size: 12px;
+    letter-spacing: 6px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(55px,10vw,100px);
+    letter-spacing: 12px;
+    font-weight: normal;
+
+    background: linear-gradient(
+        90deg,#fff,#c59aff,#ff28b8,#fff
+    );
+
+    background-size: 250%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    animation: shine 5s infinite linear;
+}
+
+@keyframes shine {
+    to { background-position: 250%; }
+}
+
+.hero h2 {
+    color: var(--lavender);
+    font-size: 22px;
+    font-weight: normal;
+    letter-spacing: 3px;
+    margin-top: 15px;
+}
+
+.hero p {
+    max-width: 530px;
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 14px;
+    margin-top: 22px;
+}
+
+.explore-btn {
+    margin-top: 30px;
+    padding: 14px 32px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(90deg,#8b2be2,#ff28b8);
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.explore-btn:hover {
+    transform: translateY(-4px);
+}
+
+/* ==================================
+   7. QUOTE SECTION
+================================== */
+
+.quote-section {
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.quote-section .symbol {
+    color: var(--magenta);
+    font-size: 32px;
+}
+
+.quote-section p {
+    color: var(--lavender);
+    font-size: 21px;
+    font-style: italic;
+    margin-top: 12px;
+}
+
+/* ==================================
+   8. GENERAL CONTAINER
+================================== */
+
+.container {
+    width: 85%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 55px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    font-size: 34px;
+    font-weight: normal;
+    color: var(--white);
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+/* ==================================
+   9. MEMORY CHAPTERS
+================================== */
+
+.chapter-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 18px;
+}
+
+.chapter-card {
+    min-height: 200px;
+    padding: 25px 15px;
+    border-radius: 17px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    text-align: center;
+    cursor: pointer;
+    backdrop-filter: blur(15px);
+    transition: 0.4s;
+    position: relative;
+    overflow: hidden;
+}
+
+.chapter-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 30px rgba(190,50,255,0.25);
+    border-color: var(--magenta);
+}
+
+.chapter-icon {
+    font-size: 45px;
+    margin-bottom: 18px;
+    display: block;
+}
+
+.chapter-card h3 {
+    color: var(--lavender);
+    font-size: 18px;
+    font-weight: normal;
+}
+
+.chapter-card p {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 10px;
+    line-height: 1.6;
+}
+
+/* ==================================
+   10. CHAPTER DISPLAY
+================================== */
+
+.chapter-display {
+    display: none;
+    margin-top: 35px;
+    padding: 30px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    animation: appear 0.5s ease;
+}
+
+.chapter-display.show {
+    display: block;
+}
+
+.chapter-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.chapter-top h3 {
+    font-size: 25px;
+    color: var(--lavender);
+    font-weight: normal;
+}
+
+.close-chapter {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--magenta);
+    padding: 9px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+/* ==================================
+   11. ADD MEMORY FORM
+================================== */
+
+.add-memory {
+    max-width: 750px;
+    margin: 0 auto 40px;
+    padding: 25px;
+    border-radius: 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(15px);
+}
+
+.add-memory h3 {
+    font-size: 21px;
+    font-weight: normal;
+    color: var(--lavender);
+    margin-bottom: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 13px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    outline: none;
+    background: var(--bg);
+    color: var(--white);
+    font-family: inherit;
+    font-size: 13px;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--muted);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+select option {
+    background: #1b0b32;
+    color: white;
+}
+
+.full {
+    grid-column: 1/-1;
+}
+
+.add-btn {
+    margin-top: 18px;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(90deg,#8b2be2,#ff28b8);
+    color: white;
+    cursor: pointer;
+}
+
+/* ==================================
+   12. SEARCH AND FILTERS
+================================== */
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.search {
+    max-width: 450px;
+    border-radius: 30px;
+    padding: 14px 22px;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.filter-btn {
+    padding: 10px 18px;
+    border-radius: 25px;
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background: linear-gradient(90deg,#8b2be2,#b52baf);
+    color: white;
+}
+
+/* ==================================
+   13. MEMORY CARDS
+================================== */
+
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.memory-card {
+    padding: 23px;
+    border-radius: 17px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(15px);
+    transition: 0.35s;
+    animation: appear 0.5s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.memory-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 35px rgba(156,52,255,0.2);
+}
+
+.memory-icon {
+    height: 125px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+    border-radius: 12px;
+    background:
+        radial-gradient(circle,
+        rgba(172,66,255,0.3),
+        rgba(20,5,35,0.6));
+    margin-bottom: 20px;
+}
+
+.memory-card h3 {
+    font-size: 21px;
+    font-weight: normal;
+    color: var(--lavender);
+    margin-bottom: 10px;
+}
+
+.memory-card .date {
+    font-size: 11px;
+    color: var(--magenta);
+    margin-bottom: 12px;
+}
+
+.memory-card .description {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--muted);
+    margin-bottom: 18px;
+    overflow-wrap: anywhere;
+}
+
+.card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.tag {
+    font-size: 11px;
+    padding: 7px 11px;
+    border-radius: 20px;
+    background: rgba(139,43,226,0.18);
+    color: var(--lavender);
+}
+
+.card-actions {
+    display: flex;
+    gap: 7px;
+}
+
+.card-btn {
+    background: transparent;
+    color: var(--lavender);
+    border: 1px solid var(--border);
+    padding: 8px 11px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.card-btn:hover {
+    color: var(--magenta);
+    border-color: var(--magenta);
+}
+
+.fav-btn.favourite {
+    color: #ff42b9;
+    border-color: #ff42b9;
+}
+
+.delete-btn {
+    color: #ff8dba;
+}
+
+/* ==================================
+   14. LETTERS TO THE FUTURE
+================================== */
+
+.letter-section {
+    background:
+        linear-gradient(135deg,
+        rgba(83,25,130,0.25),
+        rgba(255,40,184,0.08));
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 35px;
+    margin-top: 20px;
+}
+
+.letter-intro {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.letter-intro .letter-icon {
+    font-size: 45px;
+}
+
+.letter-intro h2 {
+    font-size: 29px;
+    font-weight: normal;
+    color: var(--lavender);
+    margin: 15px 0;
+}
+
+.letter-intro p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 13px;
+}
+
+.letter-form {
+    max-width: 700px;
+    margin: auto;
+}
+
+.letter-form label {
+    display: block;
+    color: var(--lavender);
+    font-size: 13px;
+    margin: 15px 0 8px;
+}
+
+.letter-form textarea {
+    min-height: 180px;
+}
+
+.letter-save {
+    margin-top: 18px;
+    padding: 13px 27px;
+    background: linear-gradient(90deg,#8b2be2,#ff28b8);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.saved-letters {
+    margin-top: 40px;
+}
+
+.saved-letters h3 {
+    color: var(--lavender);
+    font-size: 22px;
+    font-weight: normal;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.letter-list {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 18px;
+}
+
+.letter-card {
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--surface);
+}
+
+.letter-card h4 {
+    color: var(--lavender);
+    font-size: 18px;
+    font-weight: normal;
+    margin-bottom: 10px;
+}
+
+.letter-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.letter-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.letter-btn {
+    background: transparent;
+    color: var(--magenta);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.letter-empty {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 20px;
+    grid-column: 1/-1;
+}
+
+/* ==================================
+   15. SURPRISE ME
+================================== */
+
+.surprise-section {
+    text-align: center;
+    padding: 55px 20px;
+    margin-top: 30px;
+}
+
+.surprise-section h2 {
+    font-size: 30px;
+    color: var(--lavender);
+    font-weight: normal;
+}
+
+.surprise-section p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.surprise-btn {
+    margin-top: 25px;
+    padding: 15px 32px;
+    border-radius: 30px;
+    border: 1px solid #d45bff;
+    background: linear-gradient(90deg,#6216a9,#d519a5);
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 0 25px rgba(205,50,255,0.3);
+    transition: 0.3s;
+}
+
+.surprise-btn:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 35px #d45bff;
+}
+
+/* ==================================
+   16. POPUP MODAL
+================================== */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(0,0,0,0.82);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(8px);
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 550px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 35px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 0 40px rgba(168,43,226,0.4);
+    position: relative;
+    animation: popup 0.4s ease;
+}
+
+@keyframes popup {
+    from {
+        opacity: 0;
+        transform: scale(0.75) translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.close-btn {
+    position: absolute;
+    right: 18px;
+    top: 15px;
+    background: transparent;
+    color: var(--magenta);
+    font-size: 25px;
+    border: none;
+    cursor: pointer;
+}
+
+.modal-icon {
+    font-size: 65px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.modal-content h2 {
+    color: var(--lavender);
+    font-weight: normal;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.modal-date {
+    color: var(--magenta);
+    text-align: center;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.modal-story {
+    color: var(--muted);
+    line-height: 2;
+    font-size: 14px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.modal-content.surprise-content {
+    text-align: center;
+    background:
+        radial-gradient(circle at top,
+        #48206d,#1b0b32 65%);
+}
+
+.surprise-label {
+    color: #ff70cf;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+/* ==================================
+   17. FOOTER
+================================== */
+
+footer {
+    text-align: center;
+    padding: 35px 20px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+}
+
+footer span {
+    color: var(--magenta);
+}
+
+/* ==================================
+   18. RESPONSIVE DESIGN
+================================== */
+
+@media(max-width: 950px) {
+
+    .chapter-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .memory-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+}
+
+@media(max-width: 650px) {
+
+    nav {
+        padding: 17px 5%;
+    }
+
+    .brand {
+        font-size: 17px;
+        letter-spacing: 3px;
+    }
+
+    .nav-right {
+        gap: 10px;
+    }
+
+    .nav-right a {
+        display: none;
+    }
+
+    .hero {
+        min-height: 420px;
+    }
+
+    .hero h1 {
+        letter-spacing: 6px;
+    }
+
+    .hero h2 {
+        font-size: 17px;
+    }
+
+    .container {
+        width: 92%;
+        padding: 35px 0;
+    }
+
+    .memory-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chapter-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full {
+        grid-column: auto;
+    }
+
+    .letter-list {
+        grid-template-columns: 1fr;
+    }
+
+    .letter-section {
+        padding: 22px 15px;
+    }
+
+    .modal-content {
+        padding: 30px 20px;
+    }
+
+    .filters {
+        gap: 8px;
+    }
+
+    .filter-btn {
+        padding: 9px 12px;
+        font-size: 11px;
+    }
+
+}
+
+@media(max-width: 380px) {
+
+    .chapter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .book-container {
+        transform: scale(0.85);
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<!-- BACKGROUND -->
+
+<div class="background"></div>
+
+<div id="particles"></div>
+
+
+<!-- ==================================
+     MAGICAL BOOK INTRO
+================================== -->
+
+<section id="bookScreen">
+
+    <div class="book-screen-stars">✦</div>
+    <div class="book-screen-stars">✧</div>
+    <div class="book-screen-stars">✦</div>
+    <div class="book-screen-stars">✧</div>
+
+    <h1 class="book-heading">MOMENTS</h1>
+
+    <p class="book-tagline">
+        Every Memory Has a Story
+    </p>
+
+    <div class="book-container" id="bookContainer">
+
+        <div class="book-glow"></div>
+
+        <div class="magic-book">
+
+            <div class="book-cover book-left">
+                ✧
+            </div>
+
+            <div class="book-cover book-right">
+                ✨
+            </div>
+
+        </div>
+
+    </div>
+
+    <button class="open-btn" id="openBookBtn"
+    onclick="openBook()">
+
+        ✨ Open Your Memories
+
+    </button>
+
+    <p class="welcome-note">
+        A LITTLE WORLD OF STORIES AND DREAMS
+    </p>
+
+</section>
+
+
+<!-- ==================================
+     MAIN WEBSITE
+================================== -->
+
+<div id="mainWebsite">
+
+
+
+<!-- NAVIGATION -->
+
+<nav>
+
+    <div class="brand">MOMENTS ✧</div>
+
+    <div class="nav-right">
+
+        <a href="#home">Home</a>
+
+        <a href="#chapters">Chapters</a>
+
+        <a href="#memories">Gallery</a>
+
+        <a href="#letters">Letters</a>
+
+        <a href="memory-timeline.html">Timeline</a>
+
+        <a href="memory-vault.html">Dreams & Wishes</a>
+
+        <button class="theme-btn"
+        id="themeBtn">☀️ Light</button>
+
+    </div>
+
+</nav>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+    <div class="hero-small">
+        ✧ WELCOME TO YOUR MEMORY UNIVERSE ✧
+    </div>
+
+    <h1>MOMENTS</h1>
+
+    <h2>Every Memory Has a Story</h2>
+
+    <p>
+        Some moments fade with time, but their stories
+        live forever. Step into a magical world where
+        every little memory has its own place.
+    </p>
+
+    <button class="explore-btn"
+    onclick="goToSection('chapters')">
+
+        Explore Your Memories ✨
+
+    </button>
+
+</section>
+
+
+<!-- QUOTE -->
+
+<section class="quote-section">
+
+    <div class="symbol">✧</div>
+
+    <p>
+        "We don't remember days, we remember moments."
+    </p>
+
+</section>
+
+
+<!-- ==================================
+     MEMORY CHAPTERS
+================================== -->
+
+<main class="container" id="chapters">
+
+    <div class="section-heading">
+
+        <h2>✧ Memory Chapters ✧</h2>
+
+        <p>
+            Every chapter holds a different story.
+            Choose one and explore its magic.
+        </p>
+
+    </div>
+
+
+    <div class="chapter-grid">
+
+        <div class="chapter-card"
+        onclick="openChapter('Childhood')">
+
+            <span class="chapter-icon">🧸</span>
+
+            <h3>Childhood</h3>
+
+            <p>
+                Where little dreams began
+            </p>
+
+        </div>
+
+
+        <div class="chapter-card"
+        onclick="openChapter('Friendship')">
+
+            <span class="chapter-icon">🫂</span>
+
+            <h3>Friendship</h3>
+
+            <p>
+                People who became memories
+            </p>
+
+        </div>
+
+
+        <div class="chapter-card"
+        onclick="openChapter('Dreams')">
+
+            <span class="chapter-icon">🌙</span>
+
+            <h3>Dreams</h3>
+
+            <p>
+                Stories of tomorrow
+            </p>
+
+        </div>
+
+
+        <div class="chapter-card"
+        onclick="openChapter('Special Moments')">
+
+            <span class="chapter-icon">✨</span>
+
+            <h3>Special Moments</h3>
+
+            <p>
+                Days worth remembering
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- CHAPTER CONTENT -->
+
+    <section class="chapter-display" id="chapterDisplay">
+
+        <div class="chapter-top">
+
+            <h3 id="chapterTitle">
+                Chapter
+            </h3>
+
+            <button class="close-chapter"
+            onclick="closeChapter()">
+
+                Close ×
+
+            </button>
+
+        </div>
+
+        <div class="memory-grid"
+        id="chapterMemories"></div>
+
+    </section>
+
+</main>
+
+
+<!-- ==================================
+     MEMORY GALLERY
+================================== -->
+
+<section class="container" id="memories">
+
+    <div class="section-heading">
+
+        <h2>The Memory Gallery</h2>
+
+        <p>
+            Little stories, endless feelings and unforgettable moments.
+        </p>
+
+    </div>
+
+
+    <!-- CREATE MEMORY -->
+
+    <section class="add-memory" id="create">
+
+        <h3>✦ Create a New Memory</h3>
+
+        <form id="memoryForm">
+
+            <div class="form-grid">
+
+                <input
+                type="text"
+                id="title"
+                placeholder="Memory title..."
+                maxlength="70"
+                required>
+
+                <input
+                type="date"
+                id="date"
+                required>
+
+                <select id="category" required>
+
+                    <option value="">Choose a category</option>
+
+                    <option value="Childhood">Childhood</option>
+
+                    <option value="Friendship">Friendship</option>
+
+                    <option value="Dreams">Dreams</option>
+
+                    <option value="Special Moments">
+                        Special Moments
+                    </option>
+
+                </select>
+
+                <input
+                type="text"
+                id="icon"
+                placeholder="Choose an emoji ✨"
+                value="✨"
+                maxlength="8">
+
+                <textarea
+                class="full"
+                id="story"
+                placeholder="Write your beautiful memory..."
+                maxlength="2000"
+                required></textarea>
+
+            </div>
+
+            <button type="submit" class="add-btn">
+                + Create Memory
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- SEARCH AND FILTERS -->
+
+    <div class="controls">
+
+        <input
+        type="search"
+        id="search"
+        class="search"
+        placeholder="⌕ Search your memories...">
+
+        <div class="filters">
+
+            <button class="filter-btn active"
+            data-filter="All">All Memories</button>
+
+            <button class="filter-btn"
+            data-filter="Childhood">Childhood</button>
+
+            <button class="filter-btn"
+            data-filter="Friendship">Friendship</button>
+
+            <button class="filter-btn"
+            data-filter="Dreams">Dreams</button>
+
+            <button class="filter-btn"
+            data-filter="Special Moments">
+                Special Moments
+            </button>
+
+            <button class="filter-btn"
+            data-filter="Favourites">♥ Favourites</button>
+
+        </div>
+
+    </div>
+
+
+    <!-- MEMORY CARDS -->
+
+    <div class="memory-grid" id="memoryGrid">
+
+        <div class="empty" id="empty">
+
+            <h2>No memories found ✧</h2>
+
+            <p>
+                Try another category or create a new memory.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==================================
+     LETTERS TO THE FUTURE
+================================== -->
+
+<section class="container" id="letters">
+
+    <div class="section-heading">
+
+        <h2>Letters to the Future</h2>
+
+        <p>
+            A message from who you are today,
+            to the person you will become tomorrow.
+        </p>
+
+    </div>
+
+
+    <div class="letter-section">
+
+        <div class="letter-intro">
+
+            <div class="letter-icon">💌</div>
+
+            <h2>Dear Future Me...</h2>
+
+            <p>
+                Write your thoughts, dreams, wishes and promises.
+                One day, open this letter and meet the person
+                you used to be.
+            </p>
+
+        </div>
+
+
+        <!-- LETTER FORM -->
+
+        <form class="letter-form" id="letterForm">
+
+            <label for="letterTitle">
+                Letter Title
+            </label>
+
+            <input
+            type="text"
+            id="letterTitle"
+            placeholder="A letter to my future self..."
+            maxlength="70"
+            required>
+
+
+            <label for="letterDate">
+                When should you open this letter?
+            </label>
+
+            <input
+            type="date"
+            id="letterDate"
+            required>
+
+
+            <label for="letterContent">
+                Your Letter
+            </label>
+
+            <textarea
+            id="letterContent"
+            placeholder="Dear Future Me,&#10;&#10;I hope you are happy, healthy and living the life you once dreamed about..."
+            maxlength="5000"
+            required></textarea>
+
+
+            <button type="submit" class="letter-save">
+                ✉ Save My Letter
+            </button>
+
+        </form>
+
+
+        <!-- SAVED LETTERS -->
+
+        <div class="saved-letters">
+
+            <h3>✧ Your Saved Letters ✧</h3>
+
+            <div class="letter-list" id="letterList">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==================================
+     SURPRISE ME
+================================== -->
+
+<section class="surprise-section">
+
+    <div style="font-size:40px;">🔮</div>
+
+    <h2>A Little Surprise Awaits</h2>
+
+    <p>
+        Not every memory needs to be searched.
+        Some beautiful moments are waiting to find you.
+    </p>
+
+    <button class="surprise-btn"
+    onclick="surpriseMe()">
+
+        ✨ Surprise Me
+
+    </button>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        Made with <span>♥</span> for the memories that matter.
+    </p>
+
+    <br>
+
+    <p>
+        © 2026 MOMENTS | Every Memory Has a Story
+    </p>
+
+</footer>
+
+</div>
+
+
+<!-- ==================================
+     MEMORY DETAIL POPUP
+================================== -->
+
+<div class="modal" id="memoryModal">
+
+    <div class="modal-content">
+
+        <button class="close-btn"
+        onclick="closeModal()">×</button>
+
+        <div class="modal-icon" id="modalIcon"></div>
+
+        <h2 id="modalTitle"></h2>
+
+        <p class="modal-date" id="modalDate"></p>
+
+        <p class="modal-story" id="modalStory"></p>
+
+    </div>
+
+</div>
+
+
+<!-- ==================================
+     SURPRISE POPUP
+================================== -->
+
+<div class="modal" id="surpriseModal">
+
+    <div class="modal-content surprise-content">
+
+        <button class="close-btn"
+        onclick="closeSurprise()">×</button>
+
+        <div class="modal-icon" id="surpriseIcon">
+            ✨
+        </div>
+
+        <p class="surprise-label">
+            A MESSAGE FROM THE UNIVERSE
+        </p>
+
+        <h2 id="surpriseTitle">
+            A Little Surprise
+        </h2>
+
+        <p class="modal-story" id="surpriseStory"></p>
+
+        <button class="surprise-btn"
+        onclick="surpriseMe()">
+
+            Another Surprise ✨
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ==================================
+     LETTER VIEW POPUP
+================================== -->
+
+<div class="modal" id="letterModal">
+
+    <div class="modal-content">
+
+        <button class="close-btn"
+        onclick="closeLetter()">×</button>
+
+        <div class="modal-icon">💌</div>
+
+        <h2 id="viewLetterTitle"></h2>
+
+        <p class="modal-date" id="viewLetterDate"></p>
+
+        <p class="modal-story" id="viewLetterContent"></p>
+
+    </div>
+
+</div>
+
+
+<!-- ==================================
+     JAVASCRIPT
+================================== -->
+
+<script>
+
+/* ==================================
+   1. SAMPLE MEMORIES
+================================== */
+
+const sampleMemories = [
+
+    {
+        id: 1,
+        title: "The Days of Childhood",
+        date: "2012-06-15",
+        category: "Childhood",
+        icon: "🧸",
+        story: "A little world filled with cartoons, innocent laughter, tiny adventures and endless imagination. Those were the days when happiness lived in the smallest things."
+    },
+
+    {
+        id: 2,
+        title: "Friends Who Became Family",
+        date: "2023-08-20",
+        category: "Friendship",
+        icon: "🫂",
+        story: "Some people enter our lives unexpectedly and become our favourite part of every day. The silly jokes, random conversations and unforgettable memories make friendship magical."
+    },
+
+    {
+        id: 3,
+        title: "A Dream Called Tomorrow",
+        date: "2026-01-01",
+        category: "Dreams",
+        icon: "🌙",
+        story: "There are dreams waiting beyond the stars. Every small step brings us closer to a future we once imagined. Never stop believing in the person you are becoming."
+    },
+
+    {
+        id: 4,
+        title: "A Day to Remember",
+        date: "2025-10-23",
+        category: "Special Moments",
+        icon: "🎂",
+        story: "Some days feel different. They remind us how far we have come, how many people love us and how beautiful it is to celebrate another chapter of life."
+    },
+
+    {
+        id: 5,
+        title: "Little Things, Big Happiness",
+        date: "2024-12-25",
+        category: "Childhood",
+        icon: "🌸",
+        story: "A beautiful afternoon, a favourite song, a warm smile and a heart full of happiness. Sometimes the simplest moments become our most treasured stories."
+    },
+
+    {
+        id: 6,
+        title: "A Thousand Little Laughs",
+        date: "2024-05-10",
+        category: "Friendship",
+        icon: "🌷",
+        story: "The best friendships are made of small moments. Random conversations, silly jokes, unexpected surprises and memories that make us smile even years later."
+    },
+
+    {
+        id: 7,
+        title: "Beyond the Stars",
+        date: "2026-02-15",
+        category: "Dreams",
+        icon: "🌌",
+        story: "Some dreams seem impossible until we decide to chase them. Keep your imagination alive and remember that every great journey begins with a tiny step."
+    },
+
+    {
+        id: 8,
+        title: "The Beautiful Beginning",
+        date: "2025-11-04",
+        category: "Special Moments",
+        icon: "💜",
+        story: "A beautiful chapter begins with one unforgettable moment. Keep the memories close and allow every new experience to become another lovely story."
+    }
+
+];
+
+
+/* ==================================
+   2. RANDOM QUOTES
+================================== */
+
+const quotes = [
+
+    {
+        title: "Believe in Yourself",
+        icon: "🌟",
+        story: "You are becoming someone your younger self would be proud of. Keep going, even when the journey feels difficult."
+    },
+
+    {
+        title: "Your Dreams Matter",
+        icon: "🌙",
+        story: "Never let the size of your dreams make you afraid. The universe is full of possibilities waiting for you."
+    },
+
+    {
+        title: "A Beautiful Reminder",
+        icon: "🦋",
+        story: "You don't have to have everything figured out today. Growing takes time, and every little step matters."
+    },
+
+    {
+        title: "Keep Shining",
+        icon: "✨",
+        story: "Even the darkest sky cannot hide every star. Your light is still there. Never stop shining."
+    },
+
+    {
+        title: "Make Today Count",
+        icon: "🌸",
+        story: "One day, today's ordinary moments may become your favourite memories. Don't forget to enjoy the present."
+    }
+
+];
+
+
+/* ==================================
+   3. LOCAL STORAGE DATA
+================================== */
+
+function loadData(key, fallback) {
+
+    try {
+
+        const saved = localStorage.getItem(key);
+
+        if (saved === null) {
+            return fallback;
+        }
+
+        const parsed = JSON.parse(saved);
+
+        if (Array.isArray(fallback)) {
+            return Array.isArray(parsed) ? parsed : fallback;
+        }
+
+        return parsed;
+
+    } catch (error) {
+
+        return fallback;
+
+    }
+
+}
+
+
+let customMemories =
+    loadData("momentsCustomMemories", []);
+
+let favourites =
+    loadData("momentsFavourites", []);
+
+let letters =
+    loadData("momentsFutureLetters", []);
+
+let currentFilter = "All";
+
+
+/* ==================================
+   4. SAVE DATA
+================================== */
+
+function saveData() {
+
+    try {
+
+        localStorage.setItem(
+            "momentsCustomMemories",
+            JSON.stringify(customMemories)
+        );
+
+        localStorage.setItem(
+            "momentsFavourites",
+            JSON.stringify(favourites)
+        );
+
+        localStorage.setItem(
+            "momentsFutureLetters",
+            JSON.stringify(letters)
+        );
+
+        return true;
+
+    } catch (error) {
+
+        alert("Browser storage is full. Please remove some saved content.");
+
+        return false;
+
+    }
+
+}
+
+
+/* ==================================
+   5. GET ALL MEMORIES
+================================== */
+
+function getAllMemories() {
+
+    return [...sampleMemories, ...customMemories];
+
+}
+
+
+/* ==================================
+   6. CREATE MEMORY CARD
+================================== */
+
+function createMemoryCard(memory) {
+
+    const card = document.createElement("article");
+
+    card.className = "memory-card";
+
+
+    const icon = document.createElement("div");
+
+    icon.className = "memory-icon";
+
+    icon.textContent = memory.icon;
+
+
+    const title = document.createElement("h3");
+
+    title.textContent = memory.title;
+
+
+    const date = document.createElement("p");
+
+    date.className = "date";
+
+    date.textContent = "✧ " + memory.date;
+
+
+    const description = document.createElement("p");
+
+    description.className = "description";
+
+    description.textContent =
+        memory.story.length > 100
+        ? memory.story.substring(0,100) + "..."
+        : memory.story;
+
+
+    const bottom = document.createElement("div");
+
+    bottom.className = "card-bottom";
+
+
+    const tag = document.createElement("span");
+
+    tag.className = "tag";
+
+    tag.textContent = memory.category;
+
+
+    const actions = document.createElement("div");
+
+    actions.className = "card-actions";
+
+
+    const favouriteBtn = document.createElement("button");
+
+    const isFavourite = favourites.includes(memory.id);
+
+    favouriteBtn.className =
+        "card-btn fav-btn" +
+        (isFavourite ? " favourite" : "");
+
+    favouriteBtn.textContent =
+        isFavourite ? "♥" : "♡";
+
+    favouriteBtn.title = "Toggle favourite";
+
+    favouriteBtn.addEventListener("click", function() {
+
+        toggleFavourite(memory.id);
+
+    });
+
+
+    const viewBtn = document.createElement("button");
+
+    viewBtn.className = "card-btn";
+
+    viewBtn.textContent = "View ↗";
+
+    viewBtn.addEventListener("click", function() {
+
+        openModal(memory);
+
+    });
+
+
+    actions.appendChild(favouriteBtn);
+
+    actions.appendChild(viewBtn);
+
+
+    /* DELETE ONLY USER-CREATED MEMORIES */
+
+    if (String(memory.id).startsWith("custom-")) {
+
+        const deleteBtn = document.createElement("button");
+
+        deleteBtn.className = "card-btn delete-btn";
+
+        deleteBtn.textContent = "×";
+
+        deleteBtn.title = "Delete memory";
+
+        deleteBtn.addEventListener("click", function() {
+
+            deleteMemory(memory.id);
+
+        });
+
+        actions.appendChild(deleteBtn);
+
+    }
+
+
+    bottom.appendChild(tag);
+
+    bottom.appendChild(actions);
+
+
+    card.appendChild(icon);
+
+    card.appendChild(title);
+
+    card.appendChild(date);
+
+    card.appendChild(description);
+
+    card.appendChild(bottom);
+
+    return card;
+
+}
+
+
+/* ==================================
+   7. DISPLAY MEMORY GALLERY
+================================== */
+
+const memoryGrid =
+    document.getElementById("memoryGrid");
+
+const emptyMessage =
+    document.getElementById("empty");
+
+
+function displayMemories() {
+
+    memoryGrid.querySelectorAll(".memory-card")
+    .forEach(card => card.remove());
+
+    const searchText =
+        document.getElementById("search").value.toLowerCase();
+
+    const allMemories = getAllMemories();
+
+    const filtered = allMemories.filter(memory => {
+
+        const matchesSearch =
+
+            memory.title.toLowerCase().includes(searchText) ||
+
+            memory.story.toLowerCase().includes(searchText) ||
+
+            memory.category.toLowerCase().includes(searchText);
+
+        let matchesCategory = true;
+
+        if (currentFilter === "Favourites") {
+
+            matchesCategory = favourites.includes(memory.id);
+
+        } else if (currentFilter !== "All") {
+
+            matchesCategory =
+                memory.category === currentFilter;
+
+        }
+
+        return matchesSearch && matchesCategory;
+
+    });
+
+
+    emptyMessage.style.display =
+        filtered.length === 0 ? "block" : "none";
+
+
+    filtered.forEach(memory => {
+
+        memoryGrid.insertBefore(
+            createMemoryCard(memory),
+            emptyMessage
+        );
+
+    });
+
+}
+
+
+/* ==================================
+   8. FAVOURITE FUNCTION
+================================== */
+
+function toggleFavourite(id) {
+
+    if (favourites.includes(id)) {
+
+        favourites = favourites.filter(item => item !== id);
+
+    } else {
+
+        favourites.push(id);
+
+    }
+
+    if (saveData()) {
+
+        displayMemories();
+
+        if (document.getElementById("chapterDisplay")
+        .classList.contains("show")) {
+
+            showChapterMemories();
+
+        }
+
+    }
+
+}
+
+
+/* ==================================
+   9. DELETE CUSTOM MEMORY
+================================== */
+
+function deleteMemory(id) {
+
+    if (!confirm("Delete this memory?")) {
+        return;
+    }
+
+    customMemories =
+        customMemories.filter(memory => memory.id !== id);
+
+    favourites =
+        favourites.filter(item => item !== id);
+
+    if (saveData()) {
+
+        displayMemories();
+
+        showChapterMemories();
+
+    }
+
+}
+
+
+/* ==================================
+   10. ADD NEW MEMORY
+================================== */
+
+document.getElementById("memoryForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const newMemory = {
+
+        id: "custom-" + Date.now(),
+
+        title: document.getElementById("title").value.trim(),
+
+        date: document.getElementById("date").value,
+
+        category: document.getElementById("category").value,
+
+        icon: document.getElementById("icon").value.trim() || "✨",
+
+        story: document.getElementById("story").value.trim()
+
+    };
+
+
+    if (!newMemory.title ||
+        !newMemory.date ||
+        !newMemory.category ||
+        !newMemory.story) {
+
+        alert("Please fill in all required fields.");
+
+        return;
+
+    }
+
+
+    customMemories.unshift(newMemory);
+
+    if (saveData()) {
+
+        this.reset();
+
+        document.getElementById("icon").value = "✨";
+
+        currentFilter = "All";
+
+        document.querySelectorAll(".filter-btn")
+        .forEach(btn => {
+
+            btn.classList.toggle(
+                "active",
+                btn.dataset.filter === "All"
+            );
+
+        });
+
+        document.getElementById("search").value = "";
+
+        displayMemories();
+
+        showChapterMemories();
+
+        alert("Your new memory has been created! ✨");
+
+    }
+
+});
+
+
+/* ==================================
+   11. SEARCH
+================================== */
+
+document.getElementById("search")
+.addEventListener("input", displayMemories);
+
+
+/* ==================================
+   12. CATEGORY FILTERS
+================================== */
+
+document.querySelectorAll(".filter-btn")
+.forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        currentFilter = this.dataset.filter;
+
+        document.querySelectorAll(".filter-btn")
+        .forEach(btn => btn.classList.remove("active"));
+
+        this.classList.add("active");
+
+        displayMemories();
+
+    });
+
+});
+
+
+/* ==================================
+   13. CHAPTERS
+================================== */
+
+let activeChapter = "";
+
+
+function openChapter(category) {
+
+    activeChapter = category;
+
+    document.getElementById("chapterTitle").textContent =
+        "✧ " + category + " Chapter";
+
+    showChapterMemories();
+
+    document.getElementById("chapterDisplay")
+    .classList.add("show");
+
+    document.getElementById("chapterDisplay")
+    .scrollIntoView({ behavior: "smooth", block: "start" });
+
+}
+
+
+function showChapterMemories() {
+
+    const chapterGrid =
+        document.getElementById("chapterMemories");
+
+    chapterGrid.innerHTML = "";
+
+    const chapterItems = getAllMemories().filter(memory => {
+
+        return memory.category === activeChapter;
+
+    });
+
+
+    if (chapterItems.length === 0) {
+
+        const message = document.createElement("p");
+
+        message.className = "letter-empty";
+
+        message.textContent =
+            "This chapter is waiting for a new story ✨";
+
+        chapterGrid.appendChild(message);
+
+        return;
+
+    }
+
+
+    chapterItems.forEach(memory => {
+
+        chapterGrid.appendChild(createMemoryCard(memory));
+
+    });
+
+}
+
+
+function closeChapter() {
+
+    document.getElementById("chapterDisplay")
+    .classList.remove("show");
+
+    activeChapter = "";
+
+}
+
+
+/* ==================================
+   14. MEMORY DETAIL POPUP
+================================== */
+
+function openModal(memory) {
+
+    document.getElementById("modalIcon").textContent =
+        memory.icon;
+
+    document.getElementById("modalTitle").textContent =
+        memory.title;
+
+    document.getElementById("modalDate").textContent =
+        memory.category + " • " + memory.date;
+
+    document.getElementById("modalStory").textContent =
+        memory.story;
+
+    document.getElementById("memoryModal")
+    .classList.add("show");
+
+}
+
+
+function closeModal() {
+
+    document.getElementById("memoryModal")
+    .classList.remove("show");
+
+}
+
+
+/* ==================================
+   15. LETTERS TO THE FUTURE
+================================== */
+
+const letterForm =
+    document.getElementById("letterForm");
+
+
+letterForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const newLetter = {
+
+        id: "letter-" + Date.now(),
+
+        title: document.getElementById("letterTitle").value.trim(),
+
+        date: document.getElementById("letterDate").value,
+
+        content: document.getElementById("letterContent").value.trim()
+
+    };
+
+
+    if (!newLetter.title ||
+        !newLetter.date ||
+        !newLetter.content) {
+
+        alert("Please complete your letter.");
+
+        return;
+
+    }
+
+
+    letters.unshift(newLetter);
+
+    if (saveData()) {
+
+        this.reset();
+
+        displayLetters();
+
+        alert("Your letter has been saved! 💌");
+
+    }
+
+});
+
+
+/* DISPLAY SAVED LETTERS */
+
+function displayLetters() {
+
+    const letterList =
+        document.getElementById("letterList");
+
+    letterList.innerHTML = "";
+
+
+    if (letters.length === 0) {
+
+        const empty = document.createElement("p");
+
+        empty.className = "letter-empty";
+
+        empty.textContent =
+            "Your future letters will appear here. 💜";
+
+        letterList.appendChild(empty);
+
+        return;
+
+    }
+
+
+    letters.forEach(letter => {
+
+        const card = document.createElement("div");
+
+        card.className = "letter-card";
+
+
+        const title = document.createElement("h4");
+
+        title.textContent = "💌 " + letter.title;
+
+
+        const date = document.createElement("p");
+
+        date.textContent = "Open on: " + letter.date;
+
+
+        const preview = document.createElement("p");
+
+        preview.textContent =
+            letter.content.length > 90
+            ? letter.content.substring(0,90) + "..."
+            : letter.content;
+
+
+        const actions = document.createElement("div");
+
+        actions.className = "letter-actions";
+
+
+        const viewBtn = document.createElement("button");
+
+        viewBtn.className = "letter-btn";
+
+        viewBtn.textContent = "Read Letter ↗";
+
+        viewBtn.addEventListener("click", function() {
+
+            openLetter(letter);
+
+        });
+
+
+        const deleteBtn = document.createElement("button");
+
+        deleteBtn.className = "letter-btn";
+
+        deleteBtn.textContent = "Delete";
+
+        deleteBtn.addEventListener("click", function() {
+
+            deleteLetter(letter.id);
+
+        });
+
+
+        actions.appendChild(viewBtn);
+
+        actions.appendChild(deleteBtn);
+
+
+        card.appendChild(title);
+
+        card.appendChild(date);
+
+        card.appendChild(preview);
+
+        card.appendChild(actions);
+
+
+        letterList.appendChild(card);
+
+    });
+
+}
+
+
+/* OPEN LETTER */
+
+function openLetter(letter) {
+
+    document.getElementById("viewLetterTitle").textContent =
+        letter.title;
+
+    document.getElementById("viewLetterDate").textContent =
+        "A letter for: " + letter.date;
+
+    document.getElementById("viewLetterContent").textContent =
+        letter.content;
+
+    document.getElementById("letterModal")
+    .classList.add("show");
+
+}
+
+
+function closeLetter() {
+
+    document.getElementById("letterModal")
+    .classList.remove("show");
+
+}
+
+
+/* DELETE LETTER */
+
+function deleteLetter(id) {
+
+    if (!confirm("Are you sure you want to delete this letter?")) {
+        return;
+    }
+
+    letters = letters.filter(letter => letter.id !== id);
+
+    if (saveData()) {
+
+        displayLetters();
+
+    }
+
+}
+
+
+/* ==================================
+   16. SURPRISE ME
+================================== */
+
+function surpriseMe() {
+
+    const allMemories = getAllMemories();
+
+    const useMemory =
+        Math.random() < 0.5 && allMemories.length > 0;
+
+    let surprise;
+
+
+    if (useMemory) {
+
+        const randomIndex =
+            Math.floor(Math.random() * allMemories.length);
+
+        const memory = allMemories[randomIndex];
+
+        surprise = {
+
+            icon: memory.icon,
+
+            title: memory.title,
+
+            story: memory.story
+
+        };
+
+    } else {
+
+        const randomIndex =
+            Math.floor(Math.random() * quotes.length);
+
+        surprise = quotes[randomIndex];
+
+    }
+
+
+    document.getElementById("surpriseIcon").textContent =
+        surprise.icon;
+
+    document.getElementById("surpriseTitle").textContent =
+        surprise.title;
+
+    document.getElementById("surpriseStory").textContent =
+        surprise.story;
+
+
+    document.getElementById("surpriseModal")
+    .classList.add("show");
+
+}
+
+
+function closeSurprise() {
+
+    document.getElementById("surpriseModal")
+    .classList.remove("show");
+
+}
+
+
+/* ==================================
+   17. THEME SWITCH
+================================== */
+
+const themeBtn =
+    document.getElementById("themeBtn");
+
+
+function updateThemeButton() {
+
+    themeBtn.textContent =
+        document.body.classList.contains("light")
+        ? "🌙 Dark"
+        : "☀️ Light";
+
+}
+
+
+themeBtn.addEventListener("click", function() {
+
+    document.body.classList.toggle("light");
+
+    const theme =
+        document.body.classList.contains("light")
+        ? "light"
+        : "dark";
+
+    localStorage.setItem("momentsTheme", theme);
+
+    updateThemeButton();
+
+});
+
+
+if (localStorage.getItem("momentsTheme") === "light") {
+
+    document.body.classList.add("light");
+
+}
+
+updateThemeButton();
+
+
+/* ==================================
+   18. MAGICAL PARTICLES
+================================== */
+
+const particles =
+    document.getElementById("particles");
+
+
+for (let i = 0; i < 45; i++) {
+
+    const star = document.createElement("span");
+
+    star.className = "particle";
+
+    star.style.left = Math.random() * 100 + "%";
+
+    star.style.top = Math.random() * 100 + "%";
+
+    star.style.animationDelay =
+        Math.random() * 8 + "s";
+
+    star.style.animationDuration =
+        (5 + Math.random() * 8) + "s";
+
+    particles.appendChild(star);
+
+}
+
+
+/* ==================================
+   19. EXPLORE SECTION
+================================== */
+
+function goToSection(sectionId) {
+
+    document.getElementById(sectionId)
+    .scrollIntoView({
+
+        behavior: "smooth"
+
+    });
+
+}
+
+
+/* ==================================
+   20. MAGICAL BOOK OPENING
+================================== */
+
+let bookOpened = false;
+
+
+function openBook() {
+
+    if (bookOpened) {
+        return;
+    }
+
+    bookOpened = true;
+
+    const book =
+        document.getElementById("bookContainer");
+
+    const button =
+        document.getElementById("openBookBtn");
+
+    const screen =
+        document.getElementById("bookScreen");
+
+    const website =
+        document.getElementById("mainWebsite");
+
+
+    button.disabled = true;
+
+    button.textContent = "Opening Your Memories... ✨";
+
+
+    book.classList.add("opening");
+
+
+    // Reveal the main website after the book opens.
+
+    setTimeout(function() {
+
+        website.classList.add("visible");
+
+        requestAnimationFrame(function() {
+            website.classList.add("reveal");
+        });
+
+    }, 1100);
+
+
+    // Remove the welcome screen.
+
+    setTimeout(function() {
+
+        screen.classList.add("hide");
+
+    }, 1900);
+
+}
+
+
+/* ==================================
+   21. CLOSE POPUPS ON ESCAPE
+================================== */
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+
+        closeModal();
+
+        closeLetter();
+
+        closeSurprise();
+
+    }
+
+});
+
+
+/* ==================================
+   22. CLOSE POPUPS ON BACKGROUND
+================================== */
+
+document.getElementById("memoryModal")
+.addEventListener("click", function(event) {
+
+    if (event.target === this) {
+        closeModal();
+    }
+
+});
+
+
+document.getElementById("letterModal")
+.addEventListener("click", function(event) {
+
+    if (event.target === this) {
+        closeLetter();
+    }
+
+});
+
+
+document.getElementById("surpriseModal")
+.addEventListener("click", function(event) {
+
+    if (event.target === this) {
+        closeSurprise();
+    }
+
+});
+
+
+/* ==================================
+   23. INITIAL DISPLAY
+================================== */
+
+displayMemories();
+
+displayLetters();
+
+</script>
+
+</body>
+</html>
